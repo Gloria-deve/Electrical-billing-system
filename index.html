@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Electrical Billing System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Electrical Billing System</h1>
+
+    <form id="billForm" class="card">
+      <div class="row">
+        <label>Customer Name
+          <input id="customer" name="customer" required>
+        </label>
+        <label>Billing Month
+          <input id="month" name="month" type="month">
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Units Consumed
+          <input id="units" name="units" type="number" min="0" step="0.01" required>
+        </label>
+        <label>Rate per Unit
+          <input id="rate" name="rate" type="number" min="0" step="0.01" value="0.15" required>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Calculate</button>
+        <button type="button" id="clearAll">Clear History</button>
+      </div>
+    </form>
+
+    <div id="result" class="card"></div>
+
+    <h2>History</h2>
+    <table id="history" class="card">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Month</th>
+          <th>Units</th>
+          <th>Rate</th>
+          <th>Amount</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
